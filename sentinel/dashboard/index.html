@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENTINEL — Plataforma Inteligente de Monitoreo SOC / SIEM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/charts.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <!-- Vista de Autenticación -->
+  <div id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="brand-shield">S</div>
+        <div>
+          <h1>SENTINEL <span class="badge-accent">SIEM</span></h1>
+          <p class="muted">Plataforma Inteligente de Monitoreo de Ciberseguridad</p>
+        </div>
+      </div>
+
+      <div class="notice-banner">
+        <strong>Uso autorizado y defensivo:</strong> Plataforma educativa inspirada en entornos SOC/SIEM reales. Sin funciones ofensivas.
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <label>
+          <span>Usuario</span>
+          <input type="text" id="login-username" value="soclead" required autocomplete="username" />
+        </label>
+        <label>
+          <span>Contraseña</span>
+          <input type="password" id="login-password" value="SentinelLead!2026" required autocomplete="current-password" />
+        </label>
+        <div id="login-error" class="error-box hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión SOC</button>
+      </form>
+
+      <div class="demo-roles">
+        <span class="muted">Acceso rápido por rol (RBAC):</span>
+        <div class="role-pills">
+          <button type="button" class="pill-btn" data-user="admin" data-pass="SentinelAdmin!2026">Admin</button>
+          <button type="button" class="pill-btn" data-user="soclead" data-pass="SentinelLead!2026">SOC Lead</button>
+          <button type="button" class="pill-btn" data-user="analyst" data-pass="SentinelAnalyst!2026">Analyst</button>
+          <button type="button" class="pill-btn" data-user="viewer" data-pass="SentinelViewer!2026">Viewer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplicación SOC Principal -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-shield sm">S</div>
+        <div>
+          <div class="brand-title">SENTINEL</div>
+          <div class="brand-sub">Blue Team SOC</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="overview">Dashboard SOC</button>
+        <button class="nav-item" data-view="alerts">Alertas &amp; Triage</button>
+        <button class="nav-item" data-view="events">Eventos &amp; Ingesta</button>
+        <button class="nav-item" data-view="analytics">Analítica IA (ML)</button>
+        <button class="nav-item" data-view="incidents">Incidentes</button>
+        <button class="nav-item" data-view="rules">Reglas Configurables</button>
+        <button class="nav-item" data-view="threat-intel">Threat Intel &amp; IOCs</button>
+        <button class="nav-item" data-view="lab">Laboratorio &amp; Auditoría</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/api/docs" target="_blank" class="btn btn-ghost btn-full">API OpenAPI Docs</a>
+        <div class="user-card">
+          <div id="current-user-name" class="user-name">—</div>
+          <div id="current-user-role" class="badge-role">—</div>
+        </div>
+        <button id="logout-btn" class="btn btn-danger-outline btn-full">Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Dashboard SOC</h2>
+          <p id="view-subtitle" class="muted">Monitoreo en tiempo real de telemetría, alertas y anomalías estadísticas</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="quick-load-lab-btn" class="btn btn-secondary">Cargar Lab Sintético</button>
+          <button id="quick-run-ml-btn" class="btn btn-primary">Ejecutar IA (Isolation Forest)</button>
+          <button id="refresh-all-btn" class="btn btn-ghost">Actualizar</button>
+        </div>
+      </header>
+
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- 1. OVERVIEW SOC -->
+      <section id="view-overview" class="view-section active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Eventos Recibidos</span>
+            <strong id="kpi-events" class="kpi-value">0</strong>
+            <span class="kpi-meta">Almacén normalizado</span>
+          </div>
+          <div class="kpi-card accent-amber">
+            <span class="kpi-label">Alertas Activas</span>
+            <strong id="kpi-active-alerts" class="kpi-value">0</strong>
+            <span class="kpi-meta" id="kpi-total-alerts-meta">0 totales</span>
+          </div>
+          <div class="kpi-card accent-crimson">
+            <span class="kpi-label">Incidentes Críticos</span>
+            <strong id="kpi-critical-incidents" class="kpi-value">0</strong>
+            <span class="kpi-meta" id="kpi-open-incidents-meta">0 abiertos</span>
+          </div>
+          <div class="kpi-card accent-purple">
+            <span class="kpi-label">Anomalías Estadísticas (ML)</span>
+            <strong id="kpi-anomalies" class="kpi-value">0</strong>
+            <span class="kpi-meta">Pendientes de triage (no confirmadas)</span>
+          </div>
+          <div class="kpi-card accent-emerald">
+            <span class="kpi-label">Amenazas Confirmadas</span>
+            <strong id="kpi-confirmed" class="kpi-value">0</strong>
+            <span class="kpi-meta" id="kpi-fp-meta">0 falsos positivos</span>
+          </div>
+          <div class="kpi-card accent-cyan">
+            <span class="kpi-label">Reglas / IOCs Activos</span>
+            <strong id="kpi-rules-iocs" class="kpi-value">0 / 0</strong>
+            <span class="kpi-meta">Motor determinista + TI</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="panel chart-panel span-2">
+            <div class="panel-header">
+              <h3>Actividad por Hora (UTC)</h3>
+              <span class="muted">Eventos totales vs. alta/crítica severidad</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chart-hourly"></canvas></div>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <h3>Eventos por Categoría</h3>
+              <span class="muted">Distribución normalizada</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chart-categories"></canvas></div>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <h3>Tendencias de Alertas</h3>
+              <span class="muted">Severidad y clasificación analítica</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chart-trends"></canvas></div>
+          </div>
+
+          <div class="panel chart-panel span-2">
+            <div class="panel-header">
+              <h3>Principales Direcciones IP Origen</h3>
+              <span class="muted">Haz clic en Threat Intel para investigar cualquier IP</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chart-top-ips"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ALERTAS & TRIAGE -->
+      <section id="view-alerts" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Cola de Alertas SOC</h3>
+            <div class="filter-bar">
+              <select id="filter-alert-severity">
+                <option value="">Severidad: Todas</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <select id="filter-alert-classification">
+                <option value="">Tipo: Todos</option>
+                <option value="statistical_anomaly">Anomalía Estadística (ML)</option>
+                <option value="rule_detection">Regla / IOC</option>
+                <option value="confirmed_threat">Amenaza Confirmada</option>
+              </select>
+              <select id="filter-alert-status">
+                <option value="">Estado: Todos</option>
+                <option value="open">Open</option>
+                <option value="triaging">Triaging</option>
+                <option value="escalated">Escalated</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="false_positive">False Positive</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Severidad</th>
+                  <th>Clasificación</th>
+                  <th>Título</th>
+                  <th>IP Origen</th>
+                  <th>Confianza</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="alert-detail-panel" class="panel hidden">
+          <div class="panel-header">
+            <h3 id="alert-detail-title">Detalle de Alerta</h3>
+            <button id="close-alert-detail" class="btn btn-ghost btn-sm">Cerrar</button>
+          </div>
+          <div id="alert-detail-body"></div>
+        </div>
+      </section>
+
+      <!-- 3. EVENTOS & INGESTA -->
+      <section id="view-events" class="view-section">
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Importar Archivo de Logs</h3>
+              <span class="muted">.log, .txt, .json, .jsonl, .csv (máx. 5 MB)</span>
+            </div>
+            <form id="upload-log-form" class="form-stack">
+              <input type="file" id="log-file-input" accept=".log,.txt,.json,.jsonl,.csv" required />
+              <label class="checkbox-row">
+                <input type="checkbox" id="upload-is-synthetic" checked />
+                <span>Etiquetar como datos sintéticos de prueba</span>
+              </label>
+              <button type="submit" class="btn btn-primary">Validar, Parsear e Ingerir</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Ingesta Rápida vía API</h3>
+              <span class="muted">Línea syslog/SSH/firewall o JSON normalizado</span>
+            </div>
+            <form id="manual-ingest-form" class="form-stack">
+              <textarea id="manual-raw-line" rows="3" placeholder="[SYNTHETIC_TEST_DATA] 2026-11-30T03:20:00Z bastion-01 sshd[9100]: Failed password for root from 198.51.100.42 port 55112 ssh2"></textarea>
+              <button type="submit" class="btn btn-secondary">Enviar al Collector API</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Eventos Normalizados (Esquema ECS)</h3>
+            <div class="filter-bar">
+              <input type="text" id="filter-event-search" placeholder="Buscar IP, usuario, mensaje..." />
+              <select id="filter-event-category">
+                <option value="">Categoría: Todas</option>
+                <option value="authentication">Authentication</option>
+                <option value="network">Network</option>
+                <option value="system">System</option>
+                <option value="privilege_escalation">Privilege Escalation</option>
+                <option value="security">Security</option>
+                <option value="web">Web</option>
+              </select>
+              <button id="search-events-btn" class="btn btn-secondary btn-sm">Filtrar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp (UTC)</th>
+                  <th>Categoría</th>
+                  <th>Severidad</th>
+                  <th>Acción</th>
+                  <th>IP Origen</th>
+                  <th>Usuario</th>
+                  <th>Mensaje</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ANALÍTICA IA (ML) -->
+      <section id="view-analytics" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Motor de Detección de Anomalías (Isolation Forest + K-Means)</h3>
+              <p class="muted">Explicabilidad por característica mediante z-scores contra la línea base conductual</p>
+            </div>
+            <div class="filter-bar">
+              <label class="inline-label">
+                Contaminación:
+                <input type="number" id="ml-contamination" value="0.15" min="0.02" max="0.45" step="0.01" />
+              </label>
+              <button id="run-ml-btn" class="btn btn-primary">Ejecutar Pipeline ML</button>
+            </div>
+          </div>
+          <div class="policy-callout">
+            <strong>Política de Rigor Analítico:</strong> Una anomalía estadística detectada por Machine Learning <u>no equivale a una amenaza confirmada</u>. Toda detección ML se emite como <code>statistical_anomaly</code> para triage e investigación humana.
+          </div>
+          <div id="ml-summary-meta" class="muted" style="margin-top: 10px;">Sin ejecuciones aún.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Agrupación Conductual (K-Means Clusters)</h3>
+          </div>
+          <div id="ml-clusters-grid" class="cards-grid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Anomalías Estadísticas Explicadas</h3>
+          </div>
+          <div id="ml-findings-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. INCIDENTES -->
+      <section id="view-incidents" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Crear Nuevo Incidente SOC</h3>
+          </div>
+          <form id="create-incident-form" class="inline-form">
+            <input type="text" id="inc-title" placeholder="Título del incidente" required />
+            <select id="inc-severity">
+              <option value="critical">Critical</option>
+              <option value="high" selected>High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <input type="text" id="inc-category" value="unauthorized_access" placeholder="Categoría" />
+            <input type="text" id="inc-desc" placeholder="Descripción y alcance inicial" required />
+            <button type="submit" class="btn btn-primary">Registrar Incidente</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Incidentes de Seguridad e Historial de Resolución</h3>
+          </div>
+          <div id="incidents-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 6. REGLAS CONFIGURABLES -->
+      <section id="view-rules" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Motor de Reglas Deterministas</h3>
+              <p class="muted">Ajusta umbrales, ventanas temporales o activa/desactiva reglas en caliente</p>
+            </div>
+            <button id="evaluate-rules-btn" class="btn btn-secondary">Re-evaluar Reglas Ahora</button>
+          </div>
+          <div id="rules-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. THREAT INTEL & IOCs -->
+      <section id="view-threat-intel" class="view-section">
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Analizador de Direcciones IP</h3>
+              <span class="muted">Clasificación de red, IOCs y telemetría local</span>
+            </div>
+            <form id="ip-analyze-form" class="inline-form">
+              <input type="text" id="ip-lookup-input" value="198.51.100.42" placeholder="Ej: 198.51.100.42" required />
+              <button type="submit" class="btn btn-primary">Analizar IP</button>
+            </form>
+            <div id="ip-analysis-result" class="result-box"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Agregar Indicador de Compromiso (IOC)</h3>
+            </div>
+            <form id="create-ioc-form" class="form-stack">
+              <div class="two-col-mini">
+                <select id="ioc-type">
+                  <option value="ip">IP</option>
+                  <option value="domain">Domain</option>
+                  <option value="pattern">Pattern</option>
+                  <option value="hash">Hash</option>
+                </select>
+                <select id="ioc-level">
+                  <option value="critical">Critical</option>
+                  <option value="high" selected>High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <input type="text" id="ioc-value" placeholder="Valor del IOC (ej: 203.0.113.55)" required />
+              <input type="text" id="ioc-desc" placeholder="Descripción y contexto del indicador" required />
+              <button type="submit" class="btn btn-secondary">Guardar IOC</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Lista Activa de Indicadores de Compromiso (IOCs)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Valor</th>
+                  <th>Nivel</th>
+                  <th>Categoría</th>
+                  <th>Fuente</th>
+                  <th>Descripción</th>
+                </tr>
+              </thead>
+              <tbody id="iocs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. LABORATORIO & AUDITORÍA -->
+      <section id="view-lab" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Laboratorio de Demostración con Logs Sintéticos</h3>
+              <p class="muted">Todos los registros llevan el marcador <code>[SYNTHETIC_TEST_DATA]</code> y usan rangos RFC 5737 / RFC 2606</p>
+            </div>
+            <div class="filter-bar">
+              <button id="lab-load-btn" class="btn btn-primary">Cargar Escenario Completo</button>
+              <button id="lab-clear-btn" class="btn btn-danger-outline">Limpiar Datos Sintéticos</button>
+            </div>
+          </div>
+          <div id="lab-scenarios-list" class="stack-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Registro de Auditoría del Sistema</h3>
+            <span class="muted">Disponible para roles SOC Lead y Admin</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha (UTC)</th>
+                  <th>Usuario</th>
+                  <th>Acción</th>
+                  <th>Recurso</th>
+                  <th>IP</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# [SYNTHETIC_TEST_DATA] Archivo de logs sintéticos de autenticación para demostración SENTINEL SIEM
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:04:28.396507+00:00 app-srv-02 sshd[3000]: Accepted publickey for ana.lopez from 10.0.10.23 port 47314 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T14:19:54.581153+00:00 bastion-01 sshd[3003]: Accepted publickey for martin.gomez from 10.0.10.32 port 47223 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T09:55:07.700088+00:00 db-srv-01 sshd[3006]: Accepted publickey for laura.silva from 10.0.10.34 port 41423 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:16:55.205495+00:00 app-srv-02 sshd[3009]: Accepted publickey for laura.silva from 10.0.10.17 port 43309 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T10:33:08.365287+00:00 app-srv-02 sshd[3012]: Accepted publickey for diego.ruiz from 10.0.10.23 port 50626 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:45:30.611016+00:00 app-srv-02 sshd[3015]: Accepted publickey for martin.gomez from 10.0.10.29 port 48679 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T09:51:49.101896+00:00 app-srv-02 sshd[3018]: Accepted publickey for ana.lopez from 10.0.10.18 port 60560 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:27:45.692631+00:00 db-srv-01 sshd[3021]: Accepted publickey for ana.lopez from 10.0.10.32 port 61003 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T17:16:11.735088+00:00 app-srv-02 sshd[3024]: Accepted publickey for laura.silva from 10.0.10.31 port 45008 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:17:17.808462+00:00 auth-srv-01 sshd[3027]: Accepted publickey for sofia.torres from 10.0.10.17 port 55924 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:46:22.854870+00:00 bastion-01 sshd[3030]: Accepted publickey for diego.ruiz from 10.0.10.26 port 56959 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:43:28.160372+00:00 auth-srv-01 sshd[3033]: Accepted publickey for ana.lopez from 10.0.10.22 port 41029 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T16:40:16.397324+00:00 auth-srv-01 sshd[3036]: Accepted publickey for carlos.mendez from 10.0.10.18 port 61593 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T10:48:25.144669+00:00 bastion-01 sshd[3039]: Accepted publickey for diego.ruiz from 10.0.10.19 port 46012 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:51:39.360782+00:00 bastion-01 sshd[3042]: Accepted publickey for diego.ruiz from 10.0.10.21 port 41921 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:49:07.407632+00:00 auth-srv-01 sshd[3045]: Accepted publickey for ana.lopez from 10.0.10.33 port 50276 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T10:08:20.122197+00:00 auth-srv-01 sshd[3048]: Accepted publickey for sofia.torres from 10.0.10.22 port 60295 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:22:51.805625+00:00 db-srv-01 sshd[3051]: Accepted publickey for laura.silva from 10.0.10.29 port 42377 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:42:26.568780+00:00 db-srv-01 sshd[3054]: Accepted publickey for diego.ruiz from 10.0.10.32 port 60043 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T16:03:10.650592+00:00 db-srv-01 sshd[3057]: Accepted publickey for carlos.mendez from 10.0.10.23 port 59819 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T09:02:01.262567+00:00 app-srv-02 sshd[3060]: Accepted publickey for carlos.mendez from 10.0.10.23 port 54478 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T13:04:58.705581+00:00 db-srv-01 sshd[3063]: Accepted publickey for ana.lopez from 10.0.10.24 port 41307 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T17:22:24.434199+00:00 db-srv-01 sshd[3066]: Accepted publickey for ana.lopez from 10.0.10.20 port 53491 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:19:18.318116+00:00 auth-srv-01 sshd[3069]: Accepted publickey for carlos.mendez from 10.0.10.22 port 61627 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T17:19:54.713676+00:00 db-srv-01 sshd[3072]: Accepted publickey for laura.silva from 10.0.10.20 port 41253 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T09:00:57.841715+00:00 db-srv-01 sshd[3075]: Accepted publickey for sofia.torres from 10.0.10.21 port 54132 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:05:55.455346+00:00 app-srv-02 sshd[3078]: Accepted publickey for martin.gomez from 10.0.10.24 port 46286 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T13:12:01.865136+00:00 bastion-01 sshd[3081]: Accepted publickey for carlos.mendez from 10.0.10.31 port 45560 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:19:33.615007+00:00 auth-srv-01 sshd[3084]: Accepted publickey for diego.ruiz from 10.0.10.34 port 54923 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T10:40:15.324514+00:00 bastion-01 sshd[3087]: Accepted publickey for martin.gomez from 10.0.10.31 port 41645 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T17:31:24.517131+00:00 bastion-01 sshd[3090]: Accepted publickey for martin.gomez from 10.0.10.30 port 48493 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:02:14.067240+00:00 app-srv-02 sshd[3093]: Accepted publickey for sofia.torres from 10.0.10.17 port 44942 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T16:54:44.877991+00:00 auth-srv-01 sshd[3096]: Accepted publickey for diego.ruiz from 10.0.10.33 port 58864 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:35:34.387662+00:00 bastion-01 sshd[3099]: Accepted publickey for diego.ruiz from 10.0.10.15 port 51014 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T10:17:20.922463+00:00 auth-srv-01 sshd[3102]: Accepted publickey for diego.ruiz from 10.0.10.20 port 48524 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T16:06:56.629729+00:00 app-srv-02 sshd[3105]: Accepted publickey for ana.lopez from 10.0.10.26 port 61303 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T15:21:35.492486+00:00 bastion-01 sshd[3108]: Accepted publickey for sofia.torres from 10.0.10.21 port 48396 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T09:43:19.079542+00:00 auth-srv-01 sshd[3111]: Accepted publickey for martin.gomez from 10.0.10.22 port 49882 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T16:48:43.717399+00:00 db-srv-01 sshd[3114]: Accepted publickey for ana.lopez from 10.0.10.28 port 60826 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:03:42.816738+00:00 db-srv-01 sshd[3117]: Accepted publickey for carlos.mendez from 10.0.10.17 port 54771 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:10:00+00:00 auth-srv-01 sshd[4100]: Failed password for ana.lopez from 10.0.10.20 port 51000 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:10:20+00:00 auth-srv-01 sshd[4101]: Failed password for ana.lopez from 10.0.10.20 port 51001 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T11:10:50+00:00 auth-srv-01 sshd[4105]: Accepted password for ana.lopez from 10.0.10.20 port 51005 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T02:30:00+00:00 db-srv-01 sshd[4110]: Accepted publickey for backup-svc from 10.0.10.5 port 44120 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:05:00+00:00 bastion-01 sshd[5000]: Failed password for root from 198.51.100.42 port 55000 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:05:12+00:00 bastion-01 sshd[5001]: Failed password for invalid user admin from 198.51.100.42 port 55001 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:05:24+00:00 bastion-01 sshd[5002]: Failed password for root from 198.51.100.42 port 55002 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:05:36+00:00 bastion-01 sshd[5003]: Failed password for invalid user admin from 198.51.100.42 port 55003 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:05:48+00:00 bastion-01 sshd[5004]: Failed password for root from 198.51.100.42 port 55004 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:06:00+00:00 bastion-01 sshd[5005]: Failed password for invalid user admin from 198.51.100.42 port 55005 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:06:12+00:00 bastion-01 sshd[5006]: Failed password for root from 198.51.100.42 port 55006 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:06:24+00:00 bastion-01 sshd[5007]: Failed password for invalid user admin from 198.51.100.42 port 55007 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:06:36+00:00 bastion-01 sshd[5008]: Failed password for root from 198.51.100.42 port 55008 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:06:48+00:00 bastion-01 sshd[5009]: Failed password for invalid user admin from 198.51.100.42 port 55009 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:07:00+00:00 bastion-01 sshd[5010]: Failed password for root from 198.51.100.42 port 55010 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:07:12+00:00 bastion-01 sshd[5011]: Failed password for invalid user admin from 198.51.100.42 port 55011 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:07:24+00:00 bastion-01 sshd[5012]: Failed password for root from 198.51.100.42 port 55012 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T12:07:36+00:00 bastion-01 sshd[5013]: Failed password for invalid user admin from 198.51.100.42 port 55013 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T13:00:00+00:00 auth-srv-01 sshd[5200]: Accepted password for carlos.mendez from 10.0.10.18 port 47000 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T13:08:00+00:00 auth-srv-01 sshd[5201]: Accepted password for carlos.mendez from 198.51.100.88 port 47001 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T13:16:00+00:00 auth-srv-01 sshd[5202]: Accepted password for carlos.mendez from 203.0.113.19 port 47002 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T13:24:00+00:00 auth-srv-01 sshd[5203]: Accepted password for carlos.mendez from 192.0.2.54 port 47003 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T03:15:00+00:00 db-srv-01 sshd[5301]: Accepted password for diego.ruiz from 203.0.113.77 port 58221 ssh2
+[SYNTHETIC_TEST_DATA] 2026-12-01T03:17:00+00:00 db-srv-01 sudo: diego.ruiz : TTY=pts/0 ; PWD=/home/diego ; USER=root ; COMMAND=/bin/cat /etc/shadow
